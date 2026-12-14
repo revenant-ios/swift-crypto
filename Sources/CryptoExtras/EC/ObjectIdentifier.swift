@@ -12,7 +12,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-import SwiftASN1
+@_implementationOnly import SwiftASN1
 
 extension ASN1ObjectIdentifier.AlgorithmIdentifier {
     // Identifies the key agreement algorithm X25519.

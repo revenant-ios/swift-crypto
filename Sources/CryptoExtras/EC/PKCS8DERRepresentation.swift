@@ -13,7 +13,7 @@
 //===----------------------------------------------------------------------===//
 
 import Crypto
-import SwiftASN1
+@_implementationOnly import SwiftASN1
 
 #if canImport(FoundationEssentials)
 import FoundationEssentials
