@@ -22,6 +22,7 @@ import Crypto
 
 #if canImport(Darwin)
 import Darwin
+import RevenantCompat
 #endif
 
 @available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
@@ -76,12 +77,12 @@ final class BoringSSLSHA512256Context {
 extension UnsafeMutablePointer {
     fileprivate func zeroize() {
         let size = MemoryLayout.size(ofValue: Pointee.self)
-        memset_s(self, size, 0, size)
+        revenant_memset_s(self, size, 0, size)
     }
 }
 
 extension UnsafeMutableRawBufferPointer {
     fileprivate func zeroize() {
-        memset_s(self.baseAddress!, self.count, 0, self.count)
+        revenant_memset_s(self.baseAddress!, self.count, 0, self.count)
     }
 }
