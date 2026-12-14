@@ -17,8 +17,10 @@
 #else
 #if canImport(FoundationEssentials)
 import FoundationEssentials
+import RevenantCompat
 #else
 import Foundation
+import RevenantCompat
 #endif
 
 protocol Zeroization {
@@ -29,27 +31,27 @@ extension UnsafeMutablePointer: Zeroization {
     /// Zeroizes the pointee
     func zeroize() {
         let size = MemoryLayout.size(ofValue: Pointee.self)
-        memset_s(self, size, 0, size)
+        revenant_memset_s(self, size, 0, size)
     }
 }
 
 extension UnsafeMutableRawBufferPointer: Zeroization {
     func zeroize() {
-        memset_s(self.baseAddress!, self.count, 0, self.count)
+        revenant_memset_s(self.baseAddress!, self.count, 0, self.count)
     }
 }
 
 extension Array: Zeroization where Element == UInt8 {
     /// Zeroizes the array
     mutating func zeroize() {
-        memset_s(&self, self.count, 0, self.count)
+        revenant_memset_s(&self, self.count, 0, self.count)
     }
 }
 
 extension Data: Zeroization {
     internal mutating func zeroize() {
         _ = self.withUnsafeMutableBytes {
-            memset_s($0.baseAddress!, $0.count, 0, $0.count)
+            revenant_memset_s($0.baseAddress!, $0.count, 0, $0.count)
         }
     }
 }

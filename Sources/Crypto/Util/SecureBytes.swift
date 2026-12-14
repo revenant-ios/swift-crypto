@@ -17,8 +17,10 @@
 #else
 #if canImport(FoundationEssentials)
 import FoundationEssentials
+import RevenantCompat
 #else
 import Foundation
+import RevenantCompat
 #endif
 
 nonisolated(unsafe) private let emptyStorage:SecureBytes.Backing = SecureBytes.Backing.createEmpty()
@@ -360,7 +362,7 @@ extension SecureBytes {
             let bytesToClear = self.header.capacity
 
             _ = self.withUnsafeMutablePointerToElements { elementsPtr in
-                memset_s(elementsPtr, bytesToClear, 0, bytesToClear)
+                revenant_memset_s(elementsPtr, bytesToClear, 0, bytesToClear)
             }
         }
 
@@ -520,7 +522,7 @@ extension SecureBytes {
 
         deinit {
             // We always clear the whole capacity, even if we don't think we used it all.
-            memset_s(storage.baseAddress!, storage.count, 0, storage.count)
+            revenant_memset_s(storage.baseAddress!, storage.count, 0, storage.count)
             storage.deallocate()
         }
 
