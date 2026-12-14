@@ -20,12 +20,12 @@
 #if defined(OPENSSL_RAND_IOS)
 #include <stdlib.h>
 
-#include <CommonCrypto/CommonRandom.h>
+#include <Security/SecRandom.h>
 
 void CRYPTO_init_sysrand(void) {}
 
 void CRYPTO_sysrand(uint8_t *out, size_t requested) {
-  if (CCRandomGenerateBytes(out, requested) != kCCSuccess) {
+  if (SecRandomCopyBytes(kSecRandomDefault, requested, out) != errSecSuccess) {
     abort();
   }
 }
