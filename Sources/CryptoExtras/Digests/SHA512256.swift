@@ -28,7 +28,7 @@ import Crypto
 /// in memory, you can compute the digest iteratively by creating a new hash
 /// instance, calling the ``update(data:)`` method repeatedly with blocks of
 /// data, and then calling the ``finalize()`` method to get the result.
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 public struct SHA512256: HashFunction, @unchecked Sendable {
     /// The number of bytes that represents the hash function's internal state.
     public static var blockByteCount: Int {

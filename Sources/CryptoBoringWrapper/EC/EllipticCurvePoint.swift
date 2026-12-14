@@ -27,7 +27,7 @@ import struct Foundation.Data
 
 /// A wrapper around BoringSSL's EC_POINT with some lifetime management and value semantics.
 @usableFromInline
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 package struct EllipticCurvePoint: @unchecked Sendable {
     @usableFromInline
     var backing: Backing
@@ -375,7 +375,7 @@ package struct EllipticCurvePoint: @unchecked Sendable {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension EllipticCurvePoint {
     @usableFromInline
     final class Backing {
@@ -628,7 +628,7 @@ extension EllipticCurvePoint {
 
 // MARK: - Helpers
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension EllipticCurvePoint.Backing {
     @inlinable
     package func withPointPointer<T>(_ body: (OpaquePointer) throws -> T) rethrows -> T {
@@ -665,7 +665,7 @@ extension EllipticCurvePoint.Backing {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension EllipticCurvePoint {
     @inlinable
     package func withPointPointer<T>(_ body: (OpaquePointer) throws -> T) rethrows -> T {

@@ -19,7 +19,7 @@ import Foundation
 #endif
 
 // MARK: - P256 + ARC(P-256)
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256 {
     /// Anonymous Rate-Limited Credentials (ARC).
     ///
@@ -35,7 +35,7 @@ extension P256 {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1 {
     /// The server secrets used to issue and verify credentials.
     public struct PrivateKey: Sendable {
@@ -252,7 +252,7 @@ extension P256._ARCV1 {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1.PublicKey {
     internal func prepareCredentialRequest<D: DataProtocol>(
         requestContext: D,
@@ -289,7 +289,7 @@ extension P256._ARCV1.PublicKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1.PrivateKey {
     internal func issue(
         _ credentialRequest: P256._ARCV1.CredentialRequest,
@@ -305,7 +305,7 @@ extension P256._ARCV1.PrivateKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1.PublicKey {
     /// Create a credential from the issuer response.
     public func finalize(
@@ -317,7 +317,7 @@ extension P256._ARCV1.PublicKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1.Credential {
     internal mutating func makePresentation<D: DataProtocol>(
         context: D,
@@ -362,7 +362,7 @@ extension P256._ARCV1.Credential {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 extension P256._ARCV1.PrivateKey {
     /// Verify a presentation is valid for a given attribute.
     ///
@@ -398,7 +398,7 @@ extension P256._ARCV1.PrivateKey {
 }
 
 // MARK: - P384 + ARC(P-384)
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384 {
     /// Anonymous Rate-Limited Credentials (ARC).
@@ -415,7 +415,7 @@ extension P384 {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1 {
     /// The server secrets used to issue and verify credentials.
@@ -633,7 +633,7 @@ extension P384._ARCV1 {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1.PublicKey {
     internal func prepareCredentialRequest<D: DataProtocol>(
@@ -671,7 +671,7 @@ extension P384._ARCV1.PublicKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1.PrivateKey {
     internal func issue(
@@ -688,7 +688,7 @@ extension P384._ARCV1.PrivateKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1.PublicKey {
     /// Create a credential from the issuer response.
@@ -701,7 +701,7 @@ extension P384._ARCV1.PublicKey {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1.Credential {
     internal mutating func makePresentation<D: DataProtocol>(
@@ -747,7 +747,7 @@ extension P384._ARCV1.Credential {
     }
 }
 
-@available(iOS 16.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
+@available(iOS 6.0, macOS 13.0, watchOS 9.0, tvOS 16.0, macCatalyst 16.0, visionOS 2.0, *)
 @available(*, deprecated, message: "ARC(P-384) has been removed from the IETF draft; use ARC(P-256) instead.")
 extension P384._ARCV1.PrivateKey {
     /// Verify a presentation is valid for a given attribute.

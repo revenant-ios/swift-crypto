@@ -26,7 +26,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
+@available(iOS 6.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
 extension AES {
     /// A cipher-based message authentication code.
     ///
@@ -117,7 +117,7 @@ extension AES {
     }
 }
 
-@available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
+@available(iOS 6.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
 extension AES.CMAC {
     /// A cipher-based message authentication code.
     public struct MAC: MessageAuthenticationCode {
@@ -144,7 +144,7 @@ extension AES.CMAC {
     }
 }
 
-@available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
+@available(iOS 6.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
 extension AES.CMAC {
     fileprivate final class Backing {
         private let key: SymmetricKey
@@ -203,7 +203,7 @@ extension AES.CMAC {
     }
 }
 
-@available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
+@available(iOS 6.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
 extension SymmetricKey {
     fileprivate var aesEVP: OpaquePointer {
         switch self.bitCount {

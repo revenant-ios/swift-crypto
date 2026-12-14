@@ -26,7 +26,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 @usableFromInline
 enum OpenSSLAESCBCImpl {
     private static let blockSize = 16
@@ -150,7 +150,7 @@ enum OpenSSLAESCBCImpl {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension Data {
     /// Removes PKCS#7 padding in constant time with respect to the padding bytes.
     fileprivate func removingPKCS7PaddingConstantTime(blockSize: Int = 16) throws -> Data {
@@ -186,7 +186,7 @@ extension Data {
 }
 
 /// Returns `0xFFFFFFFF` if `lhs <= rhs`, otherwise `0`, without a data-dependent branch.
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 private func constantTimeLessThanOrEqual(_ lhs: UInt8, _ rhs: UInt8) -> UInt32 {
     // `lhs - rhs - 1` is negative iff `lhs <= rhs`; propagate its sign bit across the word.
     let difference = Int32(lhs) - Int32(rhs) - 1

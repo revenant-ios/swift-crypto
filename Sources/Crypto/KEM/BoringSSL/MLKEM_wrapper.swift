@@ -26,7 +26,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol BoringSSLBackedMLKEMPrivateKey: Sendable {
     associatedtype InteriorPublicKey: BoringSSLBackedMLKEMPublicKey
 
@@ -47,14 +47,14 @@ protocol BoringSSLBackedMLKEMPrivateKey: Sendable {
     var integrityCheckedRepresentation: Data { get }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension BoringSSLBackedMLKEMPrivateKey {
     func decapsulate<Bytes: DataProtocol>(encapsulated: Bytes) throws -> SymmetricKey {
         try self.decapsulate(encapsulated)
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol BoringSSLBackedMLKEMPublicKey: Sendable {
     init<Bytes: DataProtocol>(rawRepresentation: Bytes) throws
 
@@ -65,12 +65,12 @@ protocol BoringSSLBackedMLKEMPublicKey: Sendable {
     func encapsulateWithSeed(_ encapSeed: Data) throws -> KEM.EncapsulationResult
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol BoringSSLBackedMLKEMOuterPublicKey: Sendable {
     init(rawRepresentation: Data) throws
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol BoringSSLBackedMLKEMParameters {
     associatedtype BackingPrivateKey: BoringSSLBackedMLKEMPrivateKey
     where BackingPrivateKey.InteriorPublicKey == BackingPublicKey
@@ -78,16 +78,16 @@ protocol BoringSSLBackedMLKEMParameters {
     associatedtype PublicKey: BoringSSLBackedMLKEMOuterPublicKey
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM768: BoringSSLBackedMLKEMParameters {
     typealias BackingPrivateKey = MLKEM768.InternalPrivateKey
     typealias BackingPublicKey = MLKEM768.InternalPublicKey
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM768.PublicKey: BoringSSLBackedMLKEMOuterPublicKey {}
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM768.InternalPrivateKey: BoringSSLBackedMLKEMPrivateKey {
     static func generatePrivateKey() throws -> Self {
         .generate()
@@ -133,23 +133,23 @@ extension MLKEM768.InternalPrivateKey: BoringSSLBackedMLKEMPrivateKey {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM768.InternalPublicKey: BoringSSLBackedMLKEMPublicKey {
     func encapsulateWithSeed(_ encapSeed: Data) throws -> KEM.EncapsulationResult {
         fatalError()
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM1024: BoringSSLBackedMLKEMParameters {
     typealias BackingPrivateKey = MLKEM1024.InternalPrivateKey
     typealias BackingPublicKey = MLKEM1024.InternalPublicKey
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM1024.PublicKey: BoringSSLBackedMLKEMOuterPublicKey {}
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM1024.InternalPrivateKey: BoringSSLBackedMLKEMPrivateKey {
     static func generatePrivateKey() throws -> Self {
         .generate()
@@ -195,14 +195,14 @@ extension MLKEM1024.InternalPrivateKey: BoringSSLBackedMLKEMPrivateKey {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension MLKEM1024.InternalPublicKey: BoringSSLBackedMLKEMPublicKey {
     func encapsulateWithSeed(_ encapSeed: Data) throws -> KEM.EncapsulationResult {
         fatalError()
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct OpenSSLMLKEMPublicKeyImpl<Parameters: BoringSSLBackedMLKEMParameters>: BoringSSLBackedMLKEMPublicKey, Sendable {
     private var backing: Parameters.BackingPublicKey
 
@@ -227,7 +227,7 @@ struct OpenSSLMLKEMPublicKeyImpl<Parameters: BoringSSLBackedMLKEMParameters>: Bo
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct OpenSSLMLKEMPrivateKeyImpl<Parameters: BoringSSLBackedMLKEMParameters>: BoringSSLBackedMLKEMPrivateKey, Sendable
 {
     typealias InteriorPublicKey = OpenSSLMLKEMPublicKeyImpl<Parameters>

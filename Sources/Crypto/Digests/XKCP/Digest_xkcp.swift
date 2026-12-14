@@ -22,7 +22,7 @@
 @_implementationOnly import CXKCPShims
 #endif
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol XKCPBackedHashFunction: HashFunctionImplementationDetails {
     associatedtype Context
     static var digestSize: Int { get }
@@ -31,7 +31,7 @@ protocol XKCPBackedHashFunction: HashFunctionImplementationDetails {
     static func finalize(_ context: inout Context, digest: UnsafeMutableRawBufferPointer) -> Bool
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension SHA3_256: XKCPBackedHashFunction {
     static var digestSize: Int { 32 }
 
@@ -54,7 +54,7 @@ extension SHA3_256: XKCPBackedHashFunction {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension SHA3_384: XKCPBackedHashFunction {
     static var digestSize: Int { 48 }
 
@@ -77,7 +77,7 @@ extension SHA3_384: XKCPBackedHashFunction {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension SHA3_512: XKCPBackedHashFunction {
     static var digestSize: Int { 64 }
 
@@ -100,7 +100,7 @@ extension SHA3_512: XKCPBackedHashFunction {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct XKCPDigestImpl<H: XKCPBackedHashFunction>: @unchecked Sendable {
     private var context: XKCPDigestContext<H>
 
@@ -120,7 +120,7 @@ struct XKCPDigestImpl<H: XKCPBackedHashFunction>: @unchecked Sendable {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 private final class XKCPDigestContext<H: XKCPBackedHashFunction> {
     private var context: H.Context
 

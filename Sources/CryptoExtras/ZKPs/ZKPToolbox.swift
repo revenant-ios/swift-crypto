@@ -18,17 +18,17 @@ import Foundation
 #endif
 import Crypto
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct ScalarVar {
     var index: Int
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct PointVar {
     var index: Int
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 enum ZKPErrors: Error {
     case invalidVariableAllocation
     case invalidInputLength
@@ -37,7 +37,7 @@ enum ZKPErrors: Error {
 
 // A Schnorr proof, which stores the challenge instead of 
 // commitments to the prover's randomness (blindedPoints).
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 struct Proof<H2G: HashToGroup> {
     typealias Group = H2G.G
     public let challenge: Group.Scalar
@@ -63,7 +63,7 @@ struct Proof<H2G: HashToGroup> {
     }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 protocol ProofParticipant {
     associatedtype Point: GroupElement
     var label: String { get }
@@ -73,7 +73,7 @@ protocol ProofParticipant {
     var constraints: [(PointVar, [(ScalarVar, PointVar)])] { get set }
 }
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension ProofParticipant {
     mutating func constrain(result: PointVar, linearCombination: [(ScalarVar, PointVar)]) {
         self.constraints.append((result, linearCombination))

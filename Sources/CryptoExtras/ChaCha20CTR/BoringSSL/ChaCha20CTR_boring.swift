@@ -27,7 +27,7 @@ import FoundationEssentials
 import Foundation
 #endif
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 enum OpenSSLChaCha20CTRImpl {
     static func encrypt<M: DataProtocol, N: ContiguousBytes>(
         key: SymmetricKey,

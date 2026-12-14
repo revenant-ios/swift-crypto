@@ -24,7 +24,7 @@ import Crypto
 import Darwin
 #endif
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 final class BoringSSLSHA512256Context {
     private var context: SHA512_CTX
 

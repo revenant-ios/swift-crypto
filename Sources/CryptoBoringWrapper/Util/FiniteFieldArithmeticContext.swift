@@ -36,7 +36,7 @@ import Foundation
 /// Annoyingly, because of the way we have implemented ArbitraryPrecisionInteger, we can't actually use these temporary bignums
 /// ourselves.
 @usableFromInline
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 package final class FiniteFieldArithmeticContext: @unchecked Sendable {
     private let fieldSize: ArbitraryPrecisionInteger
     package let bnCtx: OpaquePointer
@@ -59,7 +59,7 @@ package final class FiniteFieldArithmeticContext: @unchecked Sendable {
 
 // MARK: - Arithmetic operations
 
-@available(macOS 10.15, iOS 13, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
+@available(macOS 10.15, iOS 6.0, watchOS 6, tvOS 13, macCatalyst 13, visionOS 1.0, *)
 extension FiniteFieldArithmeticContext {
     @usableFromInline
     package func residue(_ x: ArbitraryPrecisionInteger) throws -> ArbitraryPrecisionInteger {
